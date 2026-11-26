@@ -68,6 +68,7 @@ class SentRequest:
     url: str
     params: dict[str, str] | None
     json: Any
+    headers: dict[str, str | None] | None = None
 
 
 class FakeSession:
@@ -87,7 +88,13 @@ class FakeSession:
 
     def _respond(self, method: str, url: str, kwargs: dict[str, Any]) -> FakeResponse:
         self.sent.append(
-            SentRequest(method, url, kwargs.get("params"), kwargs.get("json"))
+            SentRequest(
+                method,
+                url,
+                kwargs.get("params"),
+                kwargs.get("json"),
+                kwargs.get("headers"),
+            )
         )
         if not self._script:
             raise AssertionError("FakeSession ran out of scripted responses")

@@ -452,6 +452,7 @@ class SyncTransport:
         *,
         params: dict[str, str] | None = None,
         json: dict[str, Any] | list[Any] | None = None,
+        headers: Mapping[str, str | None] | None = None,
     ) -> Response:
         """Sleep for the configured jitter, then send one request.
 
@@ -460,6 +461,9 @@ class SyncTransport:
             url: Absolute URL of the endpoint.
             params: Query parameters.
             json: Request body, sent as JSON.
+            headers: Extra headers for this request only. They are merged
+                over the session's, and a value of ``None`` removes the
+                header.
 
         Returns:
             The response, whatever its status.
@@ -472,7 +476,9 @@ class SyncTransport:
         if delay := self.config.draw_delay():
             time.sleep(delay)
         try:
-            return self.session.request(method, url, params=params, json=json)
+            return self.session.request(
+                method, url, params=params, json=json, headers=headers
+            )
         except RequestException as exc:
             raise _translate_error(exc, url, self.config.timeout) from exc
 
@@ -522,6 +528,7 @@ class AsyncTransport:
         *,
         params: dict[str, str] | None = None,
         json: dict[str, Any] | list[Any] | None = None,
+        headers: Mapping[str, str | None] | None = None,
     ) -> Response:
         """Sleep for the configured jitter, then send one request.
 
@@ -531,7 +538,7 @@ class AsyncTransport:
             await asyncio.sleep(delay)
         try:
             return await self._current_session().request(
-                method, url, params=params, json=json
+                method, url, params=params, json=json, headers=headers
             )
         except RequestException as exc:
             raise _translate_error(exc, url, self.config.timeout) from exc

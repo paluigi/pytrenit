@@ -568,6 +568,25 @@ class TestRequests:
         assert async_log.sent[0].params == {"a": "1"}
         assert async_log.sent[0].json == {"b": 2}
 
+    def test_per_request_headers_are_forwarded(self, sync_log: SessionLog) -> None:
+        sync_log.script = [FakeResponse(body={})]
+        a_sync_transport(sync_log).request(
+            "GET", TEST_URL, headers={"Accept": None, "Sec-Fetch-Mode": "navigate"}
+        )
+        assert sync_log.sent[0].headers == {
+            "Accept": None,
+            "Sec-Fetch-Mode": "navigate",
+        }
+
+    async def test_no_per_request_headers_by_default(
+        self, async_log: SessionLog
+    ) -> None:
+        async_log.script = [FakeResponse(body={})]
+        await an_async_transport(async_log).request("GET", TEST_URL)
+        assert async_log.sent[0].headers is None
+        assert async_log.sent[0].params is None
+        assert async_log.sent[0].json is None
+
 
 CURL_ERRORS = [
     pytest.param(

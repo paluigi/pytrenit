@@ -129,7 +129,7 @@ class RateLimitError(TrenitHttpError):
         status_code: int,
         url: str,
         response_text: str,
-        headers: Mapping[str, str],
+        headers: Mapping[str, str | None],
     ) -> Self:
         """Build the error, decoding the ``Retry-After`` header if present.
 
@@ -137,8 +137,9 @@ class RateLimitError(TrenitHttpError):
             status_code: HTTP status code of the response.
             url: URL of the request.
             response_text: Body of the response.
-            headers: Response headers. The lookup is case-insensitive, so both
-                a ``curl_cffi`` ``Headers`` mapping and a plain ``dict`` work.
+            headers: Response headers. The lookup is case-insensitive, so
+                both a ``curl_cffi`` ``Headers`` mapping and a plain ``dict``
+                work.
         """
         return cls(
             status_code,
@@ -148,7 +149,7 @@ class RateLimitError(TrenitHttpError):
         )
 
 
-def _header_value(headers: Mapping[str, str], name: str) -> str | None:
+def _header_value(headers: Mapping[str, str | None], name: str) -> str | None:
     """Read a header from any mapping, ignoring the case of its name."""
     for key, value in headers.items():
         if key.lower() == name:
