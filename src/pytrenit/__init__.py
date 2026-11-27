@@ -6,7 +6,7 @@ Example:
     >>>
     >>> with TrenitClient() as client:
     ...     trains = client.search_solutions(
-    ...         830008409, 830001700, datetime(2026, 12, 20, 8, 0)
+    ...         830008409, 830001700, datetime(2026, 11, 30, 8, 0)
     ...     )
     >>> trains[0].min_price_eur
     85.9

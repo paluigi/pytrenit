@@ -3,7 +3,7 @@
 The models are deliberately small. Trenitalia adds fields without notice, so
 unknown keys are ignored and every model keeps the object it was built from in
 ``raw``. Only a change that leaves pytrenit unable to describe an object at
-all raises :class:`~pytrenit.exceptions.UpstreamSchemaError`.
+all raises [`UpstreamSchemaError`][pytrenit.exceptions.UpstreamSchemaError].
 """
 
 from __future__ import annotations
@@ -161,7 +161,7 @@ def stations_from_payload(payload: object) -> list[Station]:
         payload: The decoded JSON of the response.
 
     Returns:
-        One :class:`Station` per element of the response.
+        One [`Station`][pytrenit.models.Station] per element of the response.
 
     Raises:
         UpstreamSchemaError: If the response is not an array of station
@@ -198,7 +198,8 @@ def solutions_from_payload(payload: object) -> SolutionsPage:
             a bare array is accepted too.
 
     Returns:
-        The page, with one :class:`TrainSolution` per element of ``solutions``.
+        The page, with one [`TrainSolution`][pytrenit.models.TrainSolution] per
+        element of ``solutions``.
 
     Raises:
         UpstreamSchemaError: If the response has neither shape, a solution

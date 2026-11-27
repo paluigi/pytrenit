@@ -2,9 +2,11 @@
 
 This module holds everything that sits between a client method and the network:
 
-- :class:`TransportConfig` resolves, without doing any I/O, which User-Agent,
-  TLS profile, headers, proxy and delay a client uses.
-- :class:`SyncTransport` and :class:`AsyncTransport` own the underlying
+- [`TransportConfig`][pytrenit.transport.TransportConfig] resolves, without
+  doing any I/O, which User-Agent, TLS profile, headers, proxy and delay a
+  client uses.
+- [`SyncTransport`][pytrenit.transport.SyncTransport] and
+  [`AsyncTransport`][pytrenit.transport.AsyncTransport] own the underlying
   ``curl_cffi`` session and send every request through it.
 """
 
@@ -428,7 +430,8 @@ class SyncTransport:
     """Synchronous HTTP transport backed by one impersonated ``curl_cffi`` session.
 
     The session is created on first use, so constructing the transport opens
-    no connection. Use it as a context manager, or call :meth:`close`.
+    no connection. Use it as a context manager, or call
+    [`close`][pytrenit.transport.SyncTransport.close].
     """
 
     #: Creates the underlying session. Tests replace it with a stand-in.
@@ -501,8 +504,9 @@ class AsyncTransport:
     The session is created on first use and bound to the event loop that is
     running at that moment. If a later request runs on a different loop, the
     session is rebuilt for it. Use it as an async context manager, or call
-    :meth:`close` from the loop you last used it on; a session left behind on
-    another loop is dropped rather than closed.
+    [`close`][pytrenit.transport.AsyncTransport.close] from the loop you last
+    used it on; a session left behind on another loop is dropped rather than
+    closed.
     """
 
     #: Creates the underlying session. Tests replace it with a stand-in.
@@ -532,7 +536,8 @@ class AsyncTransport:
     ) -> Response:
         """Sleep for the configured jitter, then send one request.
 
-        Args and returns are those of :meth:`SyncTransport.request`.
+        Args and returns are those of
+        [`SyncTransport.request`][pytrenit.transport.SyncTransport.request].
         """
         if delay := self.config.draw_delay():
             await asyncio.sleep(delay)

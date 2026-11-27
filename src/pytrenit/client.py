@@ -122,7 +122,7 @@ class TrenitClient(_BaseClient):
     """Synchronous client for Trenitalia's timetables and fares.
 
     Each client holds one browser-impersonating session. Use it as a context
-    manager, or call :meth:`close` when done.
+    manager, or call [`close`][pytrenit.client.TrenitClient.close] when done.
 
     Args:
         proxy: A proxy URL such as ``"http://user:pass@host:8080"`` or
@@ -150,7 +150,9 @@ class TrenitClient(_BaseClient):
             client sends.
         auto_warmup: Whether the first search warms the session up.
         last_search_id: Trenitalia's id of the most recent train search. It
-            is ``None`` until :meth:`search_solutions` succeeds.
+            is ``None`` until
+            [`search_solutions`][pytrenit.client.TrenitClient.search_solutions]
+            succeeds.
         last_cart_id: Trenitalia's id of the shopping cart opened by the
             most recent train search, or ``None``.
 
@@ -164,7 +166,7 @@ class TrenitClient(_BaseClient):
         ...         if s.display_name == "Roma Termini"
         ...     )
         ...     trains = client.search_solutions(
-        ...         rome.id, 830001700, datetime(2026, 12, 20, 8, 0)
+        ...         rome.id, 830001700, datetime(2026, 11, 30, 8, 0)
         ...     )
         >>> trains[0].train_number, trains[0].min_price_eur
         ('9516', 85.9)
@@ -234,8 +236,8 @@ class TrenitClient(_BaseClient):
 
         Results are not ordered by how well they match: a search for
         "Termini" lists "Termini Imerese" before "Roma Termini". Match on
-        :attr:`~pytrenit.models.Station.display_name` instead of taking the
-        first result.
+        [`display_name`][pytrenit.models.Station] instead of
+        taking the first result.
 
         Args:
             query: Station name, or the start of one.
@@ -282,7 +284,7 @@ class TrenitClient(_BaseClient):
 
         Args:
             origin_id: Trenitalia's id of the departure station, as returned
-                by :meth:`search_stations`.
+                by [`search_stations`][pytrenit.client.TrenitClient.search_stations].
             destination_id: Trenitalia's id of the arrival station.
             departure_time: Earliest departure to look for. A naive datetime
                 is taken as Italian local time.
@@ -335,10 +337,11 @@ class TrenitClient(_BaseClient):
 class AsyncTrenitClient(_BaseClient):
     """Asynchronous client for Trenitalia's timetables and fares.
 
-    It has the same methods, arguments and results as :class:`TrenitClient`.
+    It has the same methods, arguments and results as
+    [`TrenitClient`][pytrenit.client.TrenitClient].
     Each client holds one browser-impersonating session, bound to the event
     loop it is first used on. Use it as an async context manager, or call
-    :meth:`close` when done.
+    [`close`][pytrenit.client.AsyncTrenitClient.close] when done.
 
     Args:
         proxy: A proxy URL such as ``"http://user:pass@host:8080"`` or
@@ -366,8 +369,9 @@ class AsyncTrenitClient(_BaseClient):
             client sends.
         auto_warmup: Whether the first search warms the session up.
         last_search_id: Trenitalia's id of the most recent train search. It
-            is ``None`` until :meth:`search_solutions` succeeds, and with
-            concurrent searches it is whichever finished last.
+            is ``None`` until
+            [`search_solutions`][pytrenit.client.AsyncTrenitClient.search_solutions]
+            succeeds, and with concurrent searches it is whichever finished last.
         last_cart_id: Trenitalia's id of the shopping cart opened by the
             most recent train search, or ``None``.
 
@@ -378,7 +382,7 @@ class AsyncTrenitClient(_BaseClient):
         >>> async def first_train_to_milan() -> TrainSolution:
         ...     async with AsyncTrenitClient() as client:
         ...         solutions = await client.search_solutions(
-        ...             830008409, 830001700, datetime(2026, 12, 20, 8, 0)
+        ...             830008409, 830001700, datetime(2026, 11, 30, 8, 0)
         ...         )
         ...         return solutions[0]
     """
@@ -416,7 +420,8 @@ class AsyncTrenitClient(_BaseClient):
     async def warmup(self) -> bool:
         """Fetch the home page once, to obtain session and anti-bot cookies.
 
-        This is the asynchronous counterpart of :meth:`TrenitClient.warmup`.
+        This is the asynchronous counterpart of
+        [`TrenitClient.warmup`][pytrenit.client.TrenitClient.warmup].
 
         Returns:
             True if the home page answered with a success status. A page the
@@ -443,7 +448,7 @@ class AsyncTrenitClient(_BaseClient):
         """Search stations by name.
 
         This is the asynchronous counterpart of
-        :meth:`TrenitClient.search_stations`.
+        [`TrenitClient.search_stations`][pytrenit.client.TrenitClient.search_stations].
 
         Args:
             query: Station name, or the start of one.
@@ -488,11 +493,11 @@ class AsyncTrenitClient(_BaseClient):
         """Search trains from one station to another.
 
         This is the asynchronous counterpart of
-        :meth:`TrenitClient.search_solutions`.
+        [`TrenitClient.search_solutions`][TrenitClient.search_solutions].
 
         Args:
             origin_id: Trenitalia's id of the departure station, as returned
-                by :meth:`search_stations`.
+                by [`search_stations`][search_stations].
             destination_id: Trenitalia's id of the arrival station.
             departure_time: Earliest departure to look for. A naive datetime
                 is taken as Italian local time.

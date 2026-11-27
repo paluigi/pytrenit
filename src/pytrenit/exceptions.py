@@ -1,6 +1,7 @@
 """Exception hierarchy for pytrenit.
 
-Every error raised by pytrenit derives from :class:`TrenitError`::
+Every error raised by pytrenit derives from
+[`TrenitError`][pytrenit.exceptions.TrenitError]::
 
     TrenitError
     ├── TrenitConnectionError
