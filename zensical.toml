@@ -1,0 +1,59 @@
+# Zensical configuration. Build with `uv run zensical build --strict`,
+# preview with `uv run zensical serve`.
+[project]
+site_name = "pytrenit"
+site_url = "https://pytrenit.readthedocs.io/"
+site_description = "Typed Python client for Trenitalia's le Frecce web API, with browser impersonation, User-Agent rotation and polite request jitter."
+repo_url = "https://github.com/paluigi/pytrenit"
+repo_name = "paluigi/pytrenit"
+copyright = "Copyright &copy; 2026 Luigi"
+docs_dir = "docs"
+site_dir = "site"
+
+nav = [
+  { "Overview" = "index.md" },
+  { "Quickstart" = "quickstart.md" },
+  { "Anti-detection" = "anti_detection.md" },
+  { "API reference" = "api_reference.md" },
+]
+
+[project.theme]
+# "classic" is the look of Material for MkDocs; "modern" is Zensical's own.
+variant = "classic"
+features = [
+  "content.code.copy",
+  "navigation.footer",
+  "navigation.top",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to light mode"
+
+# The API reference is generated from docstrings. Settings below
+# `handlers.python` are those of the Python handler itself.
+[project.plugins.mkdocstrings]
+default_handler = "python"
+
+[project.plugins.mkdocstrings.handlers.python]
+paths = ["src"]
+
+[project.plugins.mkdocstrings.handlers.python.options]
+docstring_style = "google"
+# Let a docstring link to a sibling as [`close`][close].
+scoped_crossrefs = true
+merge_init_into_class = true
+show_root_heading = true
+show_root_full_path = false
+show_signature_annotations = true
+separate_signature = true
+show_source = false
+members_order = "source"
