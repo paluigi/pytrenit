@@ -120,7 +120,8 @@ it does not fetch seat maps.
 
 ## Development
 
-The project is managed with [uv](https://docs.astral.sh/uv/).
+The project is managed with [uv](https://docs.astral.sh/uv/), and its
+documentation is built with [Zensical](https://zensical.org).
 
 ```console
 uv sync --all-groups      # install everything
@@ -128,7 +129,7 @@ uv run pytest             # unit tests, no network
 uv run pytest -m live     # smoke tests against the real API
 uv run ruff check . && uv run ruff format --check .
 uv run mypy src
-uv run mkdocs serve -f docs/mkdocs.yml   # docs at http://127.0.0.1:8000
+uv run zensical serve     # docs preview at http://localhost:8000
 ```
 
 Releases are published to PyPI by pushing a `v*` tag whose version matches

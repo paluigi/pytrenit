@@ -204,23 +204,22 @@ one client for a run of related requests over a client per request.
 
 ## When requests are refused
 
-`WafBlockedError`
-: The firewall answered with a 403 or a challenge page instead of data.
+**`WafBlockedError`**: the firewall answered with a 403 or a challenge page
+instead of data.
 
-    - Slow down with a larger `delay_range`.
-    - Try a residential or mobile proxy. Addresses that belong to hosting
-      providers are, as a rule of thumb with bot-protection systems, treated
-      with more suspicion.
-    - Reuse one client, so that its cookies carry over between requests.
-    - Update `curl-cffi`. Its browser fingerprints follow real browser
-      releases, and an old fingerprint stands out.
+- Slow down with a larger `delay_range`.
+- Try a residential or mobile proxy. Addresses that belong to hosting
+  providers are, as a rule of thumb with bot-protection systems, treated
+  with more suspicion.
+- Reuse one client, so that its cookies carry over between requests.
+- Update `curl-cffi`. Its browser fingerprints follow real browser
+  releases, and an old fingerprint stands out.
 
-`RateLimitError`
-: Trenitalia throttled the request. `retry_after` holds the wait it advises,
-    in seconds, when it sent one.
+**`RateLimitError`**: Trenitalia throttled the request. `retry_after` holds
+the wait it advises, in seconds, when it sent one.
 
-`TrenitHttpError` with some other status
-: The API changed or is failing. `response_text` holds the body.
+**`TrenitHttpError` with some other status**: the API changed or is failing.
+`response_text` holds the body.
 
 ## What pytrenit does not do
 

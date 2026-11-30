@@ -47,9 +47,10 @@ dev = [
     "ruff>=0.4",
 ]
 docs = [
-    "mkdocs>=1.6",
-    "mkdocs-material>=9.5",
-    "mkdocstrings[python]>=0.25",
+    "mkdocstrings[python]>=1.0.8",
+    # Formats the signatures in the API reference (used by mkdocstrings).
+    "ruff>=0.4",
+    "zensical>=0.1.4",
 ]
 
 [build-system]
